@@ -31,15 +31,15 @@ public class InterviewFallbackService {
     log.warn("面试进入降级 reason={} turn={} weakTopic={}", reason, turnIndex, lastWeakTopic);
     if (lastWeakTopic != null && !lastWeakTopic.isBlank()) {
       return new FallbackReply("FOLLOW_UP",
-          "这题先过。我们换个方向：" + lastWeakTopic + " 这块你在实际项目里是怎么处理的？");
+          "这题先放着。换个方向 —— " + lastWeakTopic + " 你在项目里是怎么用的？");
     }
     String hint = switch (reason) {
-      case BUSY -> "现在同时面试的人有点多";
-      case BREAKER_OPEN, MODEL_ERROR -> "我这边调用出了点问题";
-      case TIMEOUT -> "我这边响应超时了";
-      case UNKNOWN -> "刚才那条回答我没处理完";
+      case BUSY -> "现在同时面的人有点多，我这边慢半拍";
+      case BREAKER_OPEN, MODEL_ERROR -> "我这边刚才断了";
+      case TIMEOUT -> "我这边卡了一下";
+      case UNKNOWN -> "刚才那条我没接住";
     };
     return new FallbackReply("CLARIFY",
-        hint + "，能再用一两句话讲讲你的思路吗？这一次我只围绕你说的点继续问。");
+        hint + "。你再用一两句话讲讲思路，我就着你说的这块往下问。");
   }
 }

@@ -32,7 +32,8 @@ import reactor.core.Disposable;
 public class InterviewHarnessService {
 
   private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(90);
-  private static final String OPENING_ANSWER = "这是本场面试的第一轮，请直接出第一道开场题。";
+  /** 第一轮没有候选人回答，这里给面试官一句"可以开始聊了"的许可，而不是一条出题指令。 */
+  private static final String OPENING_ANSWER = "这是本场面试的第一轮，还没有候选人回答。请像刚寒暄完一样直接开口，问出第一个问题。";
 
   /** 简历正文注入上限：够模型抓住项目细节，又不至于把上下文吃光。 */
   private static final int RESUME_CONTEXT_MAX_CHARS = 1200;

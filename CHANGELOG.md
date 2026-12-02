@@ -25,6 +25,14 @@
 - `InterviewReportDTO` / `InterviewSummaryDTO` expose `remembered` so the UI can render the choice.
 - `IdempotencyGuard.remember` no longer prints a full stack trace when Redis is down (it degrades to the in-process cache; the stack spam made every "start interview" click look like a failure).
 
+### Interviewer voice
+
+- Rewrote the harness interviewer system prompt (`InterviewAgentConfig`). It now reads as a person with a background instead of a spec document: spoken sentences, a "listen first, then ask" rule, and phrasing samples for opening / follow-up / topic switch / difficulty bump / vague answer / stuck candidate.
+- Why: the old prompt only said "问题要具体，不要问还有什么补充的", which left the model on its default exam register (「请介绍一下……」「……的具体实现细节是怎样的？」) and let it question the resume instead of the answer just given.
+- The samples are style anchors only — the prompt forbids reusing their project names and numbers, so a resume without that project no longer gets a hallucinated question (checked against a second resume).
+- The ban list now covers 八股 shells, 空问题, 播报腔, 旁白/格式 and 点评/剧透; the reply must stay plain spoken Chinese, one question, ~80 characters.
+- Also de-exam-ified the first-round nudge (`InterviewHarnessService.OPENING_ANSWER`) and the degraded fallback lines (`InterviewFallbackService`), so the candidate hears a person even when the model is down.
+
 ## 2026-11-23
 
 ### Backend
